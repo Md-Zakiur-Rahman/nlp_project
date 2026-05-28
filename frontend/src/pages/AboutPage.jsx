@@ -1,0 +1,54 @@
+import { useState } from "react";
+
+const sections = [
+  {
+    title: "Platform Purpose",
+    body: "This platform exists to bridge the gap between raw incident data and timely operational decision making. It collects past records and live alerts, converts them into a consistent format, and presents a unified operational picture that analysts and planners can rely on during crisis response. The system concentrates on three practical capabilities: situational awareness (maps and timelines), analytic context (trends and exposure estimates), and actionable intelligence (severity bands and recommended priorities). By standardising data from different sources, automated feature engineering creates consistent inputs that a lightweight machine learning model and deterministic rules use to frame the likely severity of an event. The user interface organises information so a small team can quickly scan for critical items, review supporting evidence, and convert insights into resource and surge decisions. Importantly, this tool is explicitly designed as decision support rather than a substitute for official warning systems. It emphasises auditability — every output links back to the underlying measurements, source attribution, and computed features — enabling analysts to trace conclusions, validate them against domain knowledge, and exercise human judgement before issuing response orders."
+  },
+  {
+    title: "Live APIs and Data Provenance",
+    body: "The platform ingests live event streams from public, authoritative sources to augment historical records and provide near-real-time situational awareness. Two primary external feeds used are NASA EONET and GDACS; each has different coverage, cadence, and payload structure, so the pipeline normalises incoming records into the system's canonical schema. Normalisation preserves the original source label and raw fields, while mapping common fields such as event type, geometry, start/end dates, and reported magnitudes into standard columns the rest of the backend expects. Provenance is recorded at every stage so analysts can trace a card or map marker back to the original feed, timestamp, and upstream identifier. This provenance enables cross-source validation — for example, a wildfire reported by both sources increases confidence — and supports audit and reporting obligations. If an upstream API changes or becomes unavailable, the system logs the failure and continues operating on historical data; operators are alerted to degraded live coverage. The ingestion component also rate-limits and sanitises fields to avoid transient API anomalies, ensuring that transient upstream noise does not generate misleading operational signals." 
+  },
+  {
+    title: "Data Use and Legal/Compliance Notes",
+    body: "All outputs in this platform are informational intelligence derived from public and upstream sources; they are intended to assist analysts and decision-makers rather than to serve as legally binding instructions. The system aggregates, normalises, and summarises data; it also produces predictive labels and recommended priorities using machine learning and deterministic logic. Because the platform modifies and interprets third-party data, users must treat its outputs as advisory, and integrate them into existing legal and organisational decision chains. The software preserves provenance for auditability and supports exporting evidence packages that demonstrate the origin and transformation steps for any analytic or prediction. Compliance considerations include respecting upstream licensing and attribution rules, ensuring personally identifiable data is not inadvertently retained or exposed (the system focuses on event-level metadata and aggregate exposure estimates), and following applicable jurisdictional rules around public warnings and privacy. Deployments should define governance: who may act on recommendations, escalation thresholds, and human-in-the-loop checkpoints for life-safety decisions. Logs and exportable reports enable after-action reviews, which are critical for legal defensibility and learning."
+  },
+  {
+    title: "What Each Tab Does",
+    body: "The interface organises functionality into several complementary tabs that reflect common operational workflows. The Dashboard is the command centre — it condenses the highest-priority signals (recent high-severity events, rapid escalation trends, and large-exposure incidents) into a compact view for rapid triage. Historical Intelligence is the research workspace: users can query, filter, and export archival records to produce evidence-backed reports or trend analyses. Live Monitoring streams incoming events, annotates them with source provenance and system predictions, and presents them as operational cards on a map so teams can monitor active incidents. The AI Operations Center translates model outputs and deterministic rules into suggested actions or resource priorities, offering operators a scenario-driven view of what to prepare for at different severity levels. Analytics contains time-series, category breakdowns, and country-level summaries to support planning and post-event analysis. The Global Intelligence Map overlays live and historical layers for spatial correlation and hotspot detection, while Settings exposes system health, API keys, model versions, and deployment configuration so administrators can verify and tune the environment. Together, the tabs create a workflow that moves from situational awareness to evidence-led decision-making."
+  },
+  {
+    title: "Model + Intelligence Engine",
+    body: "The intelligence engine is a hybrid of statistical modelling and rule-based enrichment designed for clarity and operational utility. On the statistical side, a Random Forest classifier consumes engineered features — date parts, geographic coordinates, an encoded event type, and a normalised magnitude/exposure measure — and produces a categorical severity prediction. Random Forests are useful here because they handle mixed data types, provide feature importances for explainability, and are resilient to noisy inputs. Complementing the classifier, deterministic heuristics and domain logic synthesise exposure estimates (for example, population affected) and map these to suggested response priorities and resource types. When the classifier produces predictions, the system generates a short explanation by ranking influential features and converting them into plain-language evidence statements. Outputs include a severity band, confidence context (derived from model metrics and class probabilities), and templated operational notes the intelligence pipeline assembles into a briefing-ready payload. All automated outputs explicitly label their origin (model or rule), and the interface surfaces model versions and confidence so users can decide when to accept, review, or override recommendations."
+  },
+  {
+    title: "Operational Limitations",
+    body: "This platform is a powerful decision-support tool, but it has important operational limitations that users must understand. First, data quality is variable: upstream feeds and historical records may have incomplete fields, differing units, inconsistent timestamps, or missing location precision; these gaps force the pipeline to apply normalisation rules and imputation that increase uncertainty. Second, coverage varies geographically and temporally — some regions have dense reporting, while others are sparsely documented, producing potential blind spots. Third, the predictive model depends on the representativeness of training data; if new event types or novel failure modes appear, model accuracy may degrade. Fourth, latency and API availability affect timeliness — live alerts may be delayed or rate-limited. Finally, legal and organisational constraints govern how automated outputs should be operationalised; the platform does not replace official public warnings or expert-led command decisions. To mitigate these limits, operators should validate high-impact predictions against multiple sources, surface uncertainty during briefings, and maintain human-in-the-loop gates for life-safety actions. Regular retraining, targeted data collection for under-represented regions, and operational playbooks that describe when to escalate or override automated suggestions will increase resilience and trust." 
+  }
+];
+
+export default function AboutPage() {
+  const [open, setOpen] = useState(0);
+
+  return <div className="space-y-4">
+    <div className="panel p-5">
+      <h2 className="text-xl font-semibold">What Is This Platform?</h2>
+      <p className="mt-2 text-bone/80">Disaster Intelligence & Operational Response is a purpose-built decision‑support platform that brings together historical disaster records, live public event feeds, geospatial context, and machine learning to help analysts, planners, and responders make faster, better-informed operational choices. The system standardises diverse data sources into a single, auditable schema, applies deterministic and statistical feature engineering to characterise every event (for example date, location, reported magnitude, normalized severity and population exposure), and then applies a trained Random Forest classifier to estimate a human-friendly severity band for each incident. Outputs are presented with concise evidence: feature importance explanations, confidence context, and deterministic intelligence snippets that recommend priorities and resources. The interface groups capabilities into exploration (historical analytics and trends), monitoring (live feeds and map-based situational awareness), and operational workflows (AI-assisted intelligence reports and scenario planning). Importantly, this platform is an intelligence layer — not a legally authoritative warning system — and it is designed to complement, not replace, official sources and expert judgment. Users should combine its outputs with field verification and national emergency guidance before issuing life-safety decisions.</p>
+    </div>
+
+    <div className="panel p-5">
+      <h3 className="mb-3 text-lg font-semibold">Detailed Guide and Disclosure</h3>
+      <div className="space-y-2">
+        {sections.map((s, idx) => (
+          <div key={s.title} className="rounded-2xl border border-white/10 bg-white/5">
+            <button onClick={() => setOpen(open === idx ? -1 : idx)} className="flex w-full items-center justify-between p-3 text-left">
+              <span className="font-medium text-lime">{s.title}</span>
+              <span className="text-bone/70">{open === idx ? "-" : "+"}</span>
+            </button>
+            {open === idx && <div className="px-3 pb-3"><p className="whitespace-pre-line text-sm text-bone/85">{s.body}</p></div>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>;
+}

@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-bg text-bone antialiased; font-family: "Sora", "Manrope", sans-serif; }
+.panel { @apply rounded-3xl border border-white/10 bg-card/70 shadow-soft backdrop-blur-xl; }
+.kpi { @apply panel p-4; }
+.badge-live { @apply rounded-full bg-lime/20 px-2 py-0.5 text-xs text-lime; }
+
+/* Pulsing marker for new critical alerts */
+.leaflet-container .pulse-dot { display: inline-block; width: 14px; height: 14px; border-radius: 9999px; background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.9); }
+.pulse-ring { position: relative; }
+.pulse-ring::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 14px; height: 14px; border-radius: 9999px; background: rgba(239,68,68,0.2); animation: pulse 1.4s ease-out infinite; }
+@keyframes pulse {
+	0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9 }
+	70% { transform: translate(-50%, -50%) scale(3); opacity: 0 }
+	100% { transform: translate(-50%, -50%) scale(3); opacity: 0 }
+}
+
+/* Legend styles */
+.map-legend { @apply mt-2 flex items-center gap-3 text-xs text-bone/80 }
+.legend-item { @apply flex items-center gap-2 }
+.legend-swatch { width: 12px; height: 12px; border-radius: 9999px; display: inline-block }
+.legend-circle { width: 14px; height: 8px; border-radius: 4px; display: inline-block }
+
+/* Allow the map to capture pinch/zoom gestures on touch devices instead of the browser
+	(enables pinch-to-zoom & two-finger pan on supported devices) */
+.map-container { touch-action: none; }
